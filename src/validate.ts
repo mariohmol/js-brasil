@@ -433,19 +433,20 @@ export function validate_currency(currency: string | number) {
 
 
 function validate_data(value: string | null) {
-  if (!value) {
+  if (!value || typeof value !== 'string') {
     return false;
   }
   const values = value.split('/');
-  if (values.length !== 3) {
+  if (values.length !== 3 || !values.every(part => /^\d+$/.test(part.trim()))) {
     return false;
   }
-  const testData: Date = new Date(values[1] + '/' + values[0] + '/' + values[2])
-  if (!testData.getTime()) {
-    return false;
-  }
-  // if (parseInt(values[0]) > 31 || parseInt(values[1]) > 12 || parseInt(values[2]) < 1000) return false;
-  return true;
+  const day = parseInt(values[0], 10);
+  const month = parseInt(values[1], 10);
+  const year = parseInt(values[2], 10);
+  const date = new Date(0);
+  // Reject dates that roll over into a different month or year.
+  date.setUTCFullYear(year, month - 1, day);
+  return date.getUTCFullYear() === year && date.getUTCMonth() + 1 === month && date.getUTCDate() === day;
 }
 
 

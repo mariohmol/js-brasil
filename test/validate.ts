@@ -181,10 +181,63 @@ describe('Validate test', () => {
 
   it('Data', () => {
     expect(validateBr.data('01/12/1980')).to.be.true;
+    expect(validateBr.data('01/01/1970')).to.be.true;
+    expect(validateBr.data('29/02/2024')).to.be.true;
+    expect(validateBr.data('29/02/2000')).to.be.true;
+    expect(validateBr.data('29/02/2400')).to.be.true;
+    expect(validateBr.data('29/02/24')).to.be.true;
+    expect(validateBr.data('29/02/00')).to.be.true;
+    expect(validateBr.data('29/02/0000')).to.be.true;
+    expect(validateBr.data('31/01/2024')).to.be.true;
+    expect(validateBr.data('31/03/2024')).to.be.true;
+    expect(validateBr.data('31/05/2024')).to.be.true;
+    expect(validateBr.data('31/07/2024')).to.be.true;
+    expect(validateBr.data('31/08/2024')).to.be.true;
+    expect(validateBr.data('31/10/2024')).to.be.true;
+    expect(validateBr.data('31/12/2024')).to.be.true;
+    expect(validateBr.data('30/04/2024')).to.be.true;
+    expect(validateBr.data('30/06/2024')).to.be.true;
+    expect(validateBr.data('30/09/2024')).to.be.true;
+    expect(validateBr.data('30/11/2024')).to.be.true;
+    expect(validateBr.data('1/2/2024')).to.be.true;
+    expect(validateBr.data('01/2/2024')).to.be.true;
+    expect(validateBr.data('1/02/2024')).to.be.true;
+    expect(validateBr.data('01/02/24')).to.be.true;
+    expect(validateBr.data('01/02/0099')).to.be.true;
+    expect(validateBr.data('01/02/0100')).to.be.true;
+    expect(validateBr.data('01/02/0999')).to.be.true;
+    expect(validateBr.data('01/02/9999')).to.be.true;
+    expect(validateBr.data('01/02/10000')).to.be.true;
+    expect(validateBr.data(' 01/02/2024 ')).to.be.true;
+    expect(validateBr.data('01/ 02/2024')).to.be.true;
+
+    expect(validateBr.data('30/02/2024')).to.be.false;
+    expect(validateBr.data('31/02/2024')).to.be.false;
+    expect(validateBr.data('29/02/2023')).to.be.false;
+    expect(validateBr.data('29/02/23')).to.be.false;
+    expect(validateBr.data('29/02/1900')).to.be.false;
+    expect(validateBr.data('29/02/2100')).to.be.false;
+    expect(validateBr.data('31/04/2024')).to.be.false;
+    expect(validateBr.data('31/06/2024')).to.be.false;
+    expect(validateBr.data('31/09/2024')).to.be.false;
+    expect(validateBr.data('31/11/2024')).to.be.false;
+    expect(validateBr.data('00/01/2024')).to.be.false;
+    expect(validateBr.data('01/00/2024')).to.be.false;
     expect(validateBr.data('01/13/1980')).to.be.false;
+    expect(validateBr.data('01/01/999999')).to.be.false;
     expect(validateBr.data('32/12/1980')).to.be.false;
+    expect(validateBr.data('01/-1/2024')).to.be.false;
+    expect(validateBr.data('01/02/-100')).to.be.false;
+    expect(validateBr.data('01/02/+2024')).to.be.false;
+    expect(validateBr.data('01//2024')).to.be.false;
+    expect(validateBr.data('01-01-2024')).to.be.false;
+    expect(validateBr.data('1a/01/2024')).to.be.false;
+    expect(validateBr.data('01/01/2024a')).to.be.false;
+    expect(validateBr.data('1 2/01/2024')).to.be.false;
     expect(validateBr.data('')).to.be.false;
     expect(validateBr.data(null)).to.be.false;
+    expect(validateBr.data(undefined)).to.be.false;
+    expect(validateBr.data(123)).to.be.false;
     expect(validateBr.data('32')).to.be.false;
     expect(validateBr.data('32/12')).to.be.false;
     expect(validateBr.data('32/12/')).to.be.false;
@@ -192,6 +245,11 @@ describe('Validate test', () => {
 
   it('DataHora', () => {
     expect(validateBr.datahora('12/01/1980 12:34')).to.be.true;
+    expect(validateBr.datahora('01/01/1970 00:00')).to.be.true;
+    expect(validateBr.datahora('29/02/2024 10:00')).to.be.true;
+    expect(validateBr.datahora('31/02/2024 10:00')).to.be.false;
+    expect(validateBr.datahora('29/02/2023 10:00')).to.be.false;
+    expect(validateBr.datahora('31/04/2024 10:00')).to.be.false;
     expect(validateBr.datahora('12/01/1980 1234')).to.be.false;
   });
 
