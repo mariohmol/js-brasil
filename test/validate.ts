@@ -31,6 +31,11 @@ describe('Validate test', () => {
     expect(validateBr.certidao('104539.01.55.2013.1.00012.021.0000123-21')).to.be.true;
     expect(validateBr.certidao('10453901552013100012021000012321')).to.be.true;
     expect(validateBr.certidao('10453901552013100012021000012322')).to.be.false;
+
+    // Certidão com um dígito a mais
+    for (let digit = 0; digit <= 9; digit++) {
+      expect(validateBr.certidao('10453901552013100012021000012321' + digit)).to.be.false;
+    }
   });
 
   it('Chassi', () => {
@@ -104,6 +109,13 @@ describe('Validate test', () => {
     expect(validateBr.cns('755 8459 1976 22-62')).to.be.true;
     expect(validateBr.cns('755845919762263')).to.be.false;
     expect(validateBr.cns('755 8459 1976 22-63')).to.be.false;
+  });
+
+  it('CNS with extra digits', () => {
+    for (let digit = 0; digit < 10; digit++) {
+      expect(validateBr.cns(`755845919762262${digit}`)).to.be.false;
+      expect(validateBr.cns(`${digit}755845919762262`)).to.be.false;
+    }
   });
 
   it('CPF', () => {

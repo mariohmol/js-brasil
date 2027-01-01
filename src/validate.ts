@@ -96,7 +96,7 @@ export function cep_ranges(cep: string | number) {
 export function validate_certidao(value: string) {
   let certidao = getAllDigits(value);
 
-  const format = /[0-9]{32}/;
+  const format = /^[0-9]{32}$/;
   if (!format.test(certidao)) {
     return false;
   }
@@ -307,8 +307,8 @@ function validate_cpfcnpj(number: any) {
 
 export function validate_cns(value: string) {
   const cns = getAllDigits(value);
-  const definitivo = /[1-2][0-9]{10}00[0-1][0-9]/; // começam com 1 ou 2
-  const provisorio = /[7-9][0-9]{14}/;              // começam com 7,8 ou 9
+  const definitivo = /^[1-2][0-9]{10}00[0-1][0-9]$/; // começam com 1 ou 2
+  const provisorio = /^[7-9][0-9]{14}$/;              // começam com 7,8 ou 9
   if (!definitivo.test(cns) && !provisorio.test(cns)) {
     return false;
   }
