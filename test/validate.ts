@@ -330,6 +330,11 @@ describe('Validate test', () => {
       expect(validateBr.inscricaoestadual('283514256', 'ms')).to.be.true;
       expect(validateBr.inscricaoestadual('28209221-8', 'ms')).to.be.true;
       expect(validateBr.inscricaoestadual('28209221-0', 'ms')).to.be.false;
+      // Novas inscrições começam com 50
+      expect(validateBr.inscricaoestadual('50.000.001-8', 'ms')).to.be.true;
+      expect(validateBr.inscricaoestadual('501234560', 'ms')).to.be.true;
+      expect(validateBr.inscricaoestadual('500000019', 'ms')).to.be.false;
+      expect(validateBr.inscricaoestadual('510363555', 'ms')).to.be.false;
     });
     it('Minas Gerais', () => {
       expect(validateBr.inscricaoestadual('0317464219508', 'mg')).to.be.true;

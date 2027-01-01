@@ -244,7 +244,9 @@ export const generateInscricaoEstadual: BigObject<Function> = {
   },
 
   ms: function (valor: any) {
-    if (naoComecaCom(valor, '28')) {
+    // 28: inscrições antigas e produtores rurais; 50: novas inscrições de empresas (e-CCE)
+    // Fonte: http://www.sintegra.gov.br/Cad_Estados/cad_MS.html
+    if (naoComecaCom(valor, '28') && naoComecaCom(valor, '50')) {
       return false;
     }
 
