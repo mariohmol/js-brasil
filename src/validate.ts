@@ -546,8 +546,8 @@ export function validate_processo(processo: any) {
 export function validate_pispasep(number: string) {
   number = getAllDigits(number);
   let nis = fillString(number, 11, '0');
-  const regex = /\d{11}/; // /^\d{3}\.\d{5}\.\d{2}\-\d{1}$/;
-  if (!regex.test(nis)) {
+  const regex = /^\d{11}$/; // /^\d{3}\.\d{5}\.\d{2}\-\d{1}$/;
+  if (!regex.test(nis) || /^0+$/.test(nis)) {
     return false;
   }
 

@@ -441,6 +441,15 @@ describe('Validate test', () => {
       expect(validateBr.pispasep('648.60185.98-2')).to.be.false;
       expect(validateBr.pispasep('1234')).to.be.false;
     });
+    it('Error with extra digits', () => {
+      for (let digit = 0; digit < 10; digit++) {
+        expect(validateBr.pispasep(`648.60185.98-9${digit}`)).to.be.false;
+      }
+    });
+    it('Error when empty or only zeros', () => {
+      expect(validateBr.pispasep('')).to.be.false;
+      expect(validateBr.pispasep('000.00000.00-0')).to.be.false;
+    });
   });
 
   describe('PLACA', () => {
